@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Loose Ends</title>
+  </head>
+  <body>
+    <header class="topbar">
+      <span class="brand" id="brand"></span>
+      <nav class="input-actions" aria-label="Handover input">
+        <button id="record" type="button">Record</button>
+        <button id="paste" type="button">Paste handover</button>
+      </nav>
+    </header>
+    <main id="main">
+      <section id="review" aria-labelledby="review-title">
+        <div class="intro" aria-live="polite" aria-atomic="true">
+          <h1 id="review-title" tabindex="-1"></h1>
+          <p id="review-subtitle"></p>
+        </div>
+        <div class="column-headings">
+          <h2>Transcript</h2>
+          <h2>Action cards</h2>
+        </div>
+        <div id="review-rows"></div>
+      </section>
+      <section id="night" aria-labelledby="night-title" hidden>
+        <div class="intro">
+          <h1 id="night-title" tabindex="-1">Night shift</h1>
+          <p id="night-subtitle"></p>
+        </div>
+        <ol id="pending" class="pending"></ol>
+      </section>
+    </main>
+    <footer class="footer">
+      <button id="back" type="button" hidden>Back to review</button>
+      <p id="confirm-reason" role="status"></p>
+      <button id="confirm" class="primary" type="button" aria-describedby="confirm-reason" disabled>Confirm handover</button>
+    </footer>
+    <dialog id="input-dialog" aria-labelledby="input-title">
+      <form id="input-form">
+        <div class="dialog-heading">
+          <h2 id="input-title">Paste handover</h2>
+          <button class="icon-button" type="button" data-close aria-label="Close input">×</button>
+        </div>
+        <p id="record-status" class="hint" role="status" hidden></p>
+        <div id="record-tools" class="dialog-actions" hidden>
+          <button type="button" id="record-start">Start recording</button>
+          <button type="button" id="record-stop" hidden>Stop recording</button>
+        </div>
+        <label for="transcript">Transcript</label>
+        <textarea id="transcript" rows="6" maxlength="50000" placeholder="Paste or type the handover here." required></textarea>
+        <p id="interim" class="hint" hidden></p>
+        <div class="input-fields">
+          <div>
+            <label id="shift-label" for="shift-end">Shift end (local)</label>
+            <input id="shift-end" type="datetime-local" required>
+          </div>
+          <div>
+            <label for="examples">Load an example</label>
+            <select id="examples">
+              <option value="">Choose an example</option>
+            </select>
+          </div>
+        </div>
+        <p id="input-error" class="form-error" role="alert" hidden></p>
+        <div class="dialog-actions">
+          <button type="button" data-close>Cancel</button>
+          <button id="check" class="primary" type="submit">Check handover</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="answer-dialog" aria-labelledby="answer-title">
+      <form id="answer-form">
+        <div class="dialog-heading">
+          <h2 id="answer-title"></h2>
+          <button class="icon-button" type="button" data-close aria-label="Close answer">×</button>
+        </div>
+        <p id="answer-question" class="hint"></p>
+        <div id="answer-fields"></div>
+        <p id="answer-status" class="hint" role="status" hidden></p>
+        <div id="answer-actions" class="dialog-actions"></div>
+      </form>
+    </dialog>
+    <script type="module" src="./src/browser/app.ts"></script>
+  </body>
+</html>

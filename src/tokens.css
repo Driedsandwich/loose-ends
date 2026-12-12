@@ -1,0 +1,31 @@
+:root {
+  /* COLORS.md · handover_C3.png · Night tablet */
+  --background: #192535;
+  --surface: #192535;
+  --text: #FEFEFE;
+  --accent: #93BDF9;
+  --on-accent: #0F1C33;
+  --gap-fill: #5E412A;
+  --gap-text: #FEEDBF;
+  --ready-fill: #345D6D;
+  --ready-text: #BAF8FD;
+
+  --header: color-mix(in srgb, var(--background) 64%, var(--on-accent));
+  --muted: color-mix(in srgb, var(--text) 80%, var(--background));
+  --border: color-mix(in srgb, var(--text) 86%, var(--surface));
+  --divider: color-mix(in srgb, var(--text) 65%, var(--surface));
+  --quote: color-mix(in srgb, var(--text) 20%, var(--surface));
+  --timestamp: color-mix(in srgb, var(--accent) 20%, var(--surface));
+  --hover: color-mix(in srgb, var(--accent) 18%, var(--surface));
+  --disabled: color-mix(in srgb, var(--accent) 78%, var(--surface));
+  --pressed: var(--accent);
+  --pressed-text: var(--on-accent);
+  --focus: var(--accent);
+  --connector: var(--accent);
+  --backdrop: color-mix(in srgb, var(--on-accent) 76%, transparent);
+  color-scheme: dark;
+}
+
+@media (forced-colors: active) {
+  :root { --connector: LinkText; }
+}

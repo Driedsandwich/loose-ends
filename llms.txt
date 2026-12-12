@@ -1,0 +1,20 @@
+# Loose Ends
+
+> Deterministic transcript checker for shift handovers in care homes and shelters. It takes a facility configuration, a shift-end timestamp, and a transcript. It returns operational cards with source spans and follow-up questions.
+
+Medication, dosage, diagnosis, and symptom-advice cues preserve the spoken text and add the fixed local-policy routing note. The tool generates no clinical advice.
+
+## Interfaces
+
+- [README](README.md) — Quick start, CLI and MCP usage, and example JSON output.
+- [Output JSON Schema](output.schema.json) — Schema for cards and questions.
+- [Library](src/index.ts) — checkHandover takes facility, shift_end, and transcript.
+- [HTTP functions](src/api.ts) — In-memory post and pending-action operations.
+- [HTTP routes](src/http.ts) — POST /api/handover-check and GET /api/shift-pending-actions.
+- [MCP server](src/mcp.ts) — stdio handover_check tool.
+
+## Examples and verification
+
+- [Example facility](examples/facility.json) — Twelve rooms, staff roles, and event slots.
+- [Expected results](examples/expected.json) — Cards and questions for the five transcripts.
+- [Checks](CHECKS.md) — Verification commands and recorded results.

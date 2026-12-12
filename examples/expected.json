@@ -1,0 +1,108 @@
+{
+  "shift_end": "2026-12-12T21:00:00+09:00",
+  "checks": {
+    "01-missing-time": {
+      "cards": [{
+        "room_id": "6",
+        "event_type": "refused_meal",
+        "urgency": "normal",
+        "observation": "Room 6 refused dinner at 20:45",
+        "due_time": null,
+        "owner": "night_shift",
+        "unresolved_slots": ["next_check_time"],
+        "slot_values": { "observed_time": "2026-12-12T11:45:00.000Z", "fluid_intake_recorded": true },
+        "source_span": { "start": 0, "end": 81, "text": "Room 6 refused dinner at 20:45. Fluid intake recorded. Night shift will re-check." },
+        "routing_note": null
+      }],
+      "questions": ["Room 6 refused dinner at 20:45. What time is the next check?"]
+    },
+    "02-missing-owner": {
+      "cards": [{
+        "room_id": "4",
+        "event_type": "heater_fault",
+        "urgency": "high",
+        "observation": "Room 4 heater fault",
+        "due_time": "2026-12-12T13:00:00.000Z",
+        "owner": null,
+        "unresolved_slots": ["next_check_owner"],
+        "slot_values": { "reported_to": "maintenance" },
+        "source_span": { "start": 0, "end": 61, "text": "Room 4 heater fault. Reported to maintenance. Re-check at 10." },
+        "routing_note": null
+      }],
+      "questions": ["Room 4 heater fault. Who will do the next check?"]
+    },
+    "03-missing-room": {
+      "cards": [{
+        "room_id": null,
+        "event_type": "heater_fault",
+        "urgency": "high",
+        "observation": "Heater fault",
+        "due_time": "2026-12-12T14:00:00.000Z",
+        "owner": "night_shift",
+        "unresolved_slots": ["room_id"],
+        "slot_values": { "observed_time": "2026-12-12T11:10:00.000Z", "reported_to": "maintenance" },
+        "source_span": { "start": 0, "end": 94, "text": "Heater fault observed at 20:10. Reported to maintenance. Re-check in two hours by night shift." },
+        "routing_note": null
+      }],
+      "questions": ["Heater fault. Which room does this refer to?"]
+    },
+    "04-vague-later": {
+      "cards": [
+        {
+          "room_id": "12",
+          "event_type": "heater_fault",
+          "urgency": "high",
+          "observation": "Room twelve heater stopped working",
+          "due_time": null,
+          "owner": "night_shift",
+          "unresolved_slots": ["next_check_time"],
+          "slot_values": { "reported_to": "shift_lead" },
+          "source_span": { "start": 98, "end": 193, "text": "Room twelve heater stopped working. Reported to the duty lead. Night shift will re-check later." },
+          "routing_note": null
+        },
+        {
+          "room_id": "7",
+          "event_type": "refused_meal",
+          "urgency": "normal",
+          "observation": "Room 7 refused supper at 20:15",
+          "due_time": "2026-12-12T12:30:00.000Z",
+          "owner": "night_shift",
+          "unresolved_slots": [],
+          "slot_values": { "observed_time": "2026-12-12T11:15:00.000Z", "fluid_intake_recorded": true },
+          "source_span": { "start": 0, "end": 97, "text": "Room 7 refused supper at 20:15. Fluids recorded. Next check at half past nine by overnight staff." },
+          "routing_note": null
+        }
+      ],
+      "questions": ["Room twelve heater stopped working. What time is the next check?"]
+    },
+    "05-medication": {
+      "cards": [
+        {
+          "room_id": "11",
+          "event_type": "clinical",
+          "urgency": "urgent",
+          "observation": "Room 11 said medication was already taken.",
+          "due_time": null,
+          "owner": null,
+          "unresolved_slots": [],
+          "slot_values": {},
+          "source_span": { "start": 55, "end": 97, "text": "Room 11 said medication was already taken." },
+          "routing_note": "pass to the nurse or on-call clinician per local policy"
+        },
+        {
+          "room_id": "3",
+          "event_type": "heater_fault",
+          "urgency": "high",
+          "observation": "Room 3 heater fault",
+          "due_time": "2026-12-12T13:30:00.000Z",
+          "owner": "maintenance",
+          "unresolved_slots": ["reported_to"],
+          "slot_values": {},
+          "source_span": { "start": 0, "end": 54, "text": "Room 3 heater fault. Re-check at 22:30 by maintenance." },
+          "routing_note": null
+        }
+      ],
+      "questions": ["Room 3 heater fault. Who was this reported to?"]
+    }
+  }
+}

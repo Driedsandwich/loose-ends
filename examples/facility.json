@@ -1,0 +1,36 @@
+{
+  "facility_id": "demo-shelter",
+  "rooms": [
+    { "room_id": "1", "resident_nickname": "Pebble" },
+    { "room_id": "2", "resident_nickname": "Kite" },
+    { "room_id": "3", "resident_nickname": "Clover" },
+    { "room_id": "4", "resident_nickname": "Lantern" },
+    { "room_id": "5", "resident_nickname": "Quartz" },
+    { "room_id": "6", "resident_nickname": "Comet" },
+    { "room_id": "7", "resident_nickname": "Acorn" },
+    { "room_id": "8", "resident_nickname": "Driftwood" },
+    { "room_id": "9", "resident_nickname": "Willow" },
+    { "room_id": "10", "resident_nickname": "Maple" },
+    { "room_id": "11", "resident_nickname": "Cloud" },
+    { "room_id": "12", "resident_nickname": "Thistle" }
+  ],
+  "staff_roles": [
+    { "role_id": "night_shift", "aliases": ["overnight staff", "night worker"] },
+    { "role_id": "shift_lead", "aliases": ["duty lead"] },
+    { "role_id": "maintenance", "aliases": ["facilities", "maintenance team"] }
+  ],
+  "event_types": [
+    {
+      "event_type": "refused_meal",
+      "phrases": ["refused dinner", "refused supper", "refused breakfast", "refused lunch", "refused meal", "refused a meal"],
+      "urgency": "normal",
+      "required_slots": ["observed_time", "fluid_intake_recorded", "next_check_time", "next_check_owner"]
+    },
+    {
+      "event_type": "heater_fault",
+      "phrases": ["heater fault", "heater stopped working", "heater is not working", "heater isn't working"],
+      "urgency": "high",
+      "required_slots": ["reported_to", "next_check_time", "next_check_owner"]
+    }
+  ]
+}
