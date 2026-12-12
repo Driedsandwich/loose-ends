@@ -1,8 +1,8 @@
 # Loose Ends
 
-[Public GitHub repository](https://github.com/Driedsandwich/loose-ends) · [GitHub Pages demo](https://driedsandwich.github.io/loose-ends/)
+[GitHub repository](https://github.com/Driedsandwich/loose-ends) · [GitHub Pages demo](https://driedsandwich.github.io/loose-ends/)
 
-Loose Ends helps staff at care homes and shelters check an English shift handover before the next team takes over. Paste or type the handover text, or use **Record** to turn speech into text on the device where supported. The app shows each recognized event as an action card, a summary linked to the original wording. A gap is a missing detail such as a room, who will do a check, or when the check is due.
+Try Loose Ends in the browser to review an English shift handover, or follow the setup below to run it locally. Each action card summarizes a recognized event and links to the original wording. The app asks a question on the card for each gap, such as a missing room, staff role, or due time.
 
 ![Loose Ends review of an example handover, with the transcript beside the action cards](screenshots/01-review.png)
 
@@ -10,19 +10,13 @@ Loose Ends helps staff at care homes and shelters check an English shift handove
 
 Use Node.js 22.12 or later and npm. Run each command from the repository root.
 
-Install dependencies.
+Install the project's dependencies before running the app or its tools and tests.
 
 ```sh
 npm ci
 ```
 
-Build the browser app and the Node.js tools.
-
-```sh
-npm run build
-```
-
-Run the web app locally.
+Start the web app in development mode.
 
 ```sh
 npm run dev
@@ -34,13 +28,20 @@ Open the local address printed by Vite. The app starts with an example. On the *
 - To try another bundled example, open **Paste handover**, choose an entry under **Load an example**, and select **Check handover**. The example fills in the text and shift end for you.
 - To speak the handover, select **Record**. On a supported browser, select **Stop recording** when done, review and correct the text, check the shift end, and select **Check handover**. You can paste or type in the same dialog if on-device English speech recognition is unavailable.
 
-Answer each gap or select **Pass on** and confirm **Pass on unresolved** to leave that question visible for the incoming staff. **Confirm handover** opens **Night shift**, the app's name for the next-shift view. It shows pending actions in due-time order, with untimed actions at the end and passed-on questions still visible. Show the view to the incoming team on the same device during the handover.
+Each question on a card has controls for answering it or passing it on.
+
+- Select the answer control next to the question, such as **Set time** or **Assign owner**. Enter a time or choose a room or staff role in the dialog, then select **Save answer**. For the fluid intake question, select **Yes** or **No** directly on the card.
+- To leave a question open for the next team, select **Pass on** next to it, then select **Pass on unresolved** in the confirmation dialog.
+
+Once every gap has an answer or has been passed on, select **Confirm handover** to open **Night shift**, the app's name for the next-shift view. **Night shift** lists actions in due-time order, with untimed actions at the end. Passed-on questions appear below the details for the corresponding action. Show the view to the incoming team on the same device during the handover.
 
 ### Static build and tests
 
-The self-contained browser build is in `dist/site/` and uses relative asset paths. Run `npm run preview` to open that build locally. The GitHub Pages workflow deploys `dist/site/` on pushes to `main` when Pages is set to use GitHub Actions. The CLI and MCP server also use generated files from `npm run build`, so the repository only needs their source.
+Run `npm run build` before previewing the production site, running the browser tests or CLI, or starting the HTTP or MCP server. The build writes the static site to `dist/site/` and compiles the Node.js tools to `dist/src/`. Run `npm run preview` to serve the built site locally. The site uses relative asset paths. The GitHub Actions workflow is configured to publish `dist/site/` on pushes to `main` when Pages is set to use GitHub Actions.
 
-Run `npm test` for the Node.js tests and `npm run typecheck` for the TypeScript checks. For the browser suite, `npx playwright install chromium` installs the Chromium version required by this project's Playwright version. Run it once per required version if that browser is missing.
+Run `npm test` for the Node.js tests. It compiles the checker and tests automatically. Run `npm run typecheck` for the TypeScript checks.
+
+The Chromium install below is only needed to run the browser tests. If Playwright's required Chromium is already installed, skip the first command. Run the build command if the production build is missing or out of date.
 
 ```sh
 npx playwright install chromium
@@ -48,11 +49,11 @@ npm run build
 npm run test:e2e
 ```
 
-The recorded verification includes the commands, pass counts, and a browser run against the build served under `/loose-ends/`. [Verification results](CHECKS.md)
+Codex recorded the commands and pass counts during this submission revision, including browser tests against the production build served locally under `/loose-ends/`. [Verification results](CHECKS.md)
 
 ## Command-line example
 
-The `handover-check` command-line interface (CLI) runs the same checker as the browser. After `npm run build`, this repository's `check` npm script runs the compiled CLI against the bundled facility and transcript.
+The `handover-check` command-line interface (CLI) runs the same checker as the browser. The facility configuration is a JSON file that defines the rooms, staff roles, and event phrases the checker uses. After `npm run build`, use the `check` npm script with the example configuration, shift end, and transcript below.
 
 ```sh
 npm run --silent check -- \
@@ -94,7 +95,7 @@ The output preserves `20:45` in the source text. The structured `observed_time` 
 
 MCP (Model Context Protocol) is a standard way for AI assistants to call local tools.
 
-After `npm run build`, start the MCP server from the repository root.
+After `npm run build`, configure your MCP client to launch the server from the repository root with this command.
 
 ```sh
 npm run --silent mcp
@@ -102,8 +103,8 @@ npm run --silent mcp
 
 In an MCP-compatible client, set the working directory to the repository root, the command to `npm`, and the arguments to `["run", "--silent", "mcp"]`. The client communicates over standard input and output (stdio). Pass these three fields to `handover_check`.
 
-- `facility`, the JSON object from the example facility file. It contains a `facility_id`, `rooms` with string room IDs and resident nicknames, `staff_roles` with role IDs and alternate phrases, and `event_types`. Each event type lists the phrases to match, its urgency, and the details the checker should look for in `required_slots`. [Example facility JSON](examples/facility.json)
-- `shift_end`, an ISO 8601 date and time with a timezone offset, such as `2026-12-12T21:00:00+09:00`. A follow-up time such as “at ten” is the first matching local clock time at or after shift end. A 21:00 shift end makes it 22:00 that evening. If the next match falls after midnight, the checker uses the following date.
+- `facility`, a JSON object in the format shown in the example file. Use the example or supply your own configuration in that format. The object contains a `facility_id`, `rooms` with string room IDs and resident nicknames, `staff_roles` with role IDs and alternate phrases, and `event_types`. Each event type lists the phrases to match, its urgency, and the details the checker should look for in `required_slots`. [Example facility JSON](examples/facility.json)
+- `shift_end`, an ISO 8601 date and time with a timezone offset, such as `2026-12-12T21:00:00+09:00`. For “at ten” without a.m. or p.m., the checker considers both 10:00 and 22:00 in that offset. It picks the first of those times at or after shift end, so 21:00 gives 22:00 the same day and 23:00 gives 10:00 the next day.
 - `transcript`, the English handover text as a string. [Example transcript](examples/01-missing-time.txt)
 
 The tool returns action cards and questions as structured JSON. [MCP server](src/mcp.ts) · [Output JSON Schema](output.schema.json)
@@ -116,17 +117,29 @@ After `npm run build`, start the local HTTP server from the repository root.
 npm run http
 ```
 
-It listens on `127.0.0.1:3000` by default. Send `POST /api/handover-check` with the same three JSON fields as the MCP tool. The HTTP endpoint returns the same cards and questions. The server also keeps pending cards and questions in memory by facility and shift end for `GET /api/shift-pending-actions`. Restarting the server clears those results. The browser demo runs the checker directly on the device. [HTTP routes](src/http.ts) · [TypeScript library](src/index.ts)
+It listens on `127.0.0.1:3000` by default. Send `POST /api/handover-check` with the same three JSON fields as the MCP tool. The HTTP endpoint returns the same cards and questions. The server stores the latest pending cards and questions for each facility and shift end in memory. Restarting clears those results.
+
+To retrieve a saved result, call `GET /api/shift-pending-actions` with both query parameters, `facility_id` from the facility object and the ISO 8601 `shift_end` used in the POST. After posting a check with the example facility and shift above, use this request. The `%2B` preserves the plus sign in the timezone offset.
+
+```sh
+curl 'http://127.0.0.1:3000/api/shift-pending-actions?facility_id=demo-shelter&shift_end=2026-12-12T21:00:00%2B09:00'
+```
+
+Omit both parameters to retrieve the most recent result. The browser demo runs the checker directly on the device. [HTTP routes](src/http.ts) · [TypeScript library](src/index.ts)
 
 ## Limits
 
-- The checker uses rules for configured English phrases and can miss unfamiliar wording. The browser uses the bundled rooms and staff roles. The CLI and MCP tool accept a facility configuration.
+- The checker uses rules for configured English phrases and can miss unfamiliar wording. In the browser, a room outside the bundled list leaves a room gap on the card for a recognized event. An unfamiliar staff role can leave a required owner question open. The CLI, HTTP API, and MCP tool accept a custom facility configuration.
 - Review the source text and confirm answers yourself. When the checker recognizes clinical wording about medication, dosage, diagnoses, or symptoms such as dizziness, it preserves the original wording and adds a fixed instruction to pass it to the nurse or on-call clinician under the facility's own procedures. Clinical decisions stay with staff.
 - Reloading the page resets the browser transcript and answers. The browser has no shared queue, export, or completion tracking. Recording requires on-device English speech recognition and the app has no cloud fallback.
 
 ## AI disclosure
 
-Gemini 4 Carbon, Gemini 4 Hydrogen and Grok 4.7 generated the candidate ideas, and Claude Opus 5.5, GPT-6.2 Sol, Grok 4.7 and Gemini 4 Hydrogen scored them; Gemini 4 Carbon proposed this idea. This selection was the screening of candidate ideas for the hackathon. Loose Ends is the project described here. Codex (GPT-6.2 Sol) wrote the code, tests and screenshots. Claude (Opus 5.5) wrote the build instructions and reviewed the results. The participant (the person submitting this project) decided to enter, chose to submit the ideas that passed this selection, and is responsible for the final submission.
+Gemini 4 Carbon, Gemini 4 Hydrogen and Grok 4.7 generated candidate ideas for the hackathon. Claude Opus 5.5, GPT-6.2 Sol, Grok 4.7 and Gemini 4 Hydrogen scored the candidates as part of that screening. Gemini 4 Carbon proposed this idea for Loose Ends.
+
+Codex (GPT-6.2 Sol) wrote the code, tests and screenshots. Claude (Opus 5.5) wrote the build instructions and reviewed the results. Codex (GPT-6.2 Sol) also wrote the README, the Devpost text and the demo clips. AI reviewers (Claude Opus 5.5, DeepSeek V4.1 Flash, Qwen4 35B A3B and Cursor Composer 2.5) read the drafts and flagged unclear parts.
+
+The participant (the person submitting this project) decided to enter, chose to submit the ideas that passed this selection, and is responsible for the final submission.
 
 ## License
 
