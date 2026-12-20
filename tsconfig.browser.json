@@ -20,9 +20,7 @@
     "src/config.ts",
     "vite.config.ts",
     "playwright.config.ts",
-    "playwright.video.config.ts",
-    "e2e/**/*.ts",
-    "video/**/*.ts"
+    "e2e/**/*.ts"
   ],
   "exclude": [
     "node_modules",

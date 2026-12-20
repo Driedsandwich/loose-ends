@@ -49,7 +49,7 @@ npm run build
 npm run test:e2e
 ```
 
-Codex recorded the commands and pass counts during this submission revision, including browser tests against the production build served locally under `/loose-ends/`. [Verification results](CHECKS.md)
+The browser tests serve the production build locally under `/loose-ends/`, the same path GitHub Pages uses.
 
 ## Command-line example
 
@@ -137,7 +137,7 @@ Omit both parameters to retrieve the most recent result. The browser demo runs t
 
 Gemini 4 Carbon, Gemini 4 Hydrogen and Grok 4.7 generated candidate ideas for the hackathon. Claude Opus 5.5, GPT-6.2 Sol, Grok 4.7 and Gemini 4 Hydrogen scored the candidates as part of that screening. Gemini 4 Carbon proposed this idea for Loose Ends.
 
-Codex (GPT-6.2 Sol) wrote the code, tests and screenshots. Claude (Opus 5.5) wrote the build instructions and reviewed the results. Codex (GPT-6.2 Sol) also wrote the README, the Devpost text and the demo clips. AI reviewers (Claude Opus 5.5, DeepSeek V4.1 Flash, Qwen4 35B A3B and Cursor Composer 2.5) read the drafts and flagged unclear parts.
+Codex (GPT-6.2 Sol) wrote the code, tests and screenshots. Claude (Opus 5.5) wrote the build instructions, reviewed the results and made small documentation fixes. Codex (GPT-6.2 Sol) also wrote the README, the Devpost text and the demo clips. AI reviewers (Claude Opus 5.5, DeepSeek V4.1 Flash, Qwen4 35B A3B and Cursor Composer 2.5) read the drafts and flagged unclear parts.
 
 The participant (the person submitting this project) decided to enter, chose to submit the ideas that passed this selection, and is responsible for the final submission.
 

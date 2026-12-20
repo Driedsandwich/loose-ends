@@ -17,4 +17,4 @@ Medication, dosage, diagnosis, and symptom-advice cues preserve the spoken text 
 
 - [Example facility](examples/facility.json) — Twelve rooms, staff roles, and event slots.
 - [Expected results](examples/expected.json) — Cards and questions for the five transcripts.
-- [Checks](CHECKS.md) — Verification commands and recorded results.
+- [Core tests](test/core.test.ts) — Run with `npm test`.

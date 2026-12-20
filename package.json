@@ -31,8 +31,7 @@
     "build:core": "tsc",
     "dev": "vite",
     "preview": "vite preview",
-    "test:e2e": "playwright test",
-    "record:video": "playwright test --config playwright.video.config.ts"
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.25.0",
