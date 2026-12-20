@@ -1,6 +1,6 @@
 # Loose Ends
 
-[GitHub repository](https://github.com/Driedsandwich/loose-ends) · [GitHub Pages demo](https://driedsandwich.github.io/loose-ends/)
+[GitHub repository](https://github.com/Driedsandwich/loose-ends) · [GitHub Pages demo](https://driedsandwich.github.io/loose-ends/) · [Demo video](https://youtu.be/nvJ9QYonfz8)
 
 Try Loose Ends in the browser to review an English shift handover, or follow the setup below to run it locally. Each action card summarizes a recognized event and links to the original wording. The app asks a question on the card for each gap, such as a missing room, staff role, or due time.
 
@@ -137,7 +137,7 @@ Omit both parameters to retrieve the most recent result. The browser demo runs t
 
 Gemini 4 Carbon, Gemini 4 Hydrogen and Grok 4.7 generated candidate ideas for the hackathon. Claude Opus 5.5, GPT-6.2 Sol, Grok 4.7 and Gemini 4 Hydrogen scored the candidates as part of that screening. Gemini 4 Carbon proposed this idea for Loose Ends.
 
-Codex (GPT-6.2 Sol) wrote the code, tests and screenshots. Claude (Opus 5.5) wrote the build instructions, reviewed the results and made small documentation fixes. Codex (GPT-6.2 Sol) also wrote the README, the Devpost text and the demo clips. AI reviewers (Claude Opus 5.5, DeepSeek V4.1 Flash, Qwen4 35B A3B and Cursor Composer 2.5) read the drafts and flagged unclear parts.
+Codex (GPT-6.2 Sol) wrote the code, tests and screenshots. Claude (Opus 5.5) wrote the build instructions and the video script, reviewed the results and made small documentation fixes. The narration is a synthetic voice (Kokoro). Codex (GPT-6.2 Sol) also wrote the README, the Devpost text and the program that renders the demo video from captures of the running app. Gemini 4 Neon suggested readability edits to the Devpost text, and GPT-6.2 Sol and Claude (Opus 5.5) checked them against the original wording. Edits that changed the meaning were not used. AI reviewers (Claude Opus 5.5, DeepSeek V4.1 Flash, Qwen4 35B A3B and Cursor Composer 2.5) read the drafts and flagged unclear parts.
 
 The participant (the person submitting this project) decided to enter, chose to submit the ideas that passed this selection, and is responsible for the final submission.
 
